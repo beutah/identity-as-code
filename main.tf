@@ -35,3 +35,9 @@ moved {
   from = aws_iam_role_policy_attachment.auditor
   to   = aws_iam_role_policy_attachment.lab["auditor"]
 }
+resource "aws_iam_role_policy_attachments_exclusive" "lab" {
+  for_each = local.roles
+
+  role_name   = aws_iam_role.lab[each.key].name
+  policy_arns = [aws_iam_role_policy_attachment.lab[each.key].policy_arn]
+}
