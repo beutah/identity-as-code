@@ -7,3 +7,4 @@ tfplan*
 .env
 *.pem
 *.key
+.DS_Store
