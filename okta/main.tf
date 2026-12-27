@@ -18,21 +18,25 @@ locals {
   }
 
   # Made-up people, for testing only
+  # Leavers: set status to DEPROVISIONED. Do not delete their lines.
   people = {
     "amina.test" = {
       first_name = "Amina"
       last_name  = "Test"
       department = "Security"
+      status     = "ACTIVE"
     }
     "daniel.test" = {
       first_name = "Daniel"
       last_name  = "Test"
       department = "Security"
+      status     = "ACTIVE"
     }
     "grace.test" = {
       first_name = "Grace"
       last_name  = "Test"
       department = "Engineering"
+      status     = "DEPROVISIONED"
     }
   }
 }
@@ -73,5 +77,6 @@ resource "okta_user" "person" {
   login      = "${each.key}@example.com"
   email      = replace(var.owner_email, "@", "+${each.key}@")
   department = each.value.department
+  status     = each.value.status
   password   = random_password.person[each.key].result
 }
