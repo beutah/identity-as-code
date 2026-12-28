@@ -11,6 +11,7 @@ This is a lab. Every person in it is made up.
 - **Okta** groups and rules, where a person's department decides their group
 - **Joiner, Mover, Leaver** run end to end with test users
 - **Tests** for the role module that need no cloud access
+- **A pipeline** that tests every change and shows the Terraform plan on each pull request
 
 ## How it fits together
 
@@ -50,6 +51,7 @@ Each area has its own state, so a change to the roles cannot touch the managemen
 - Terraform signs in to Okta as its own OAuth service app, using a key pair and two scopes.
 - State is encrypted, versioned and locked in S3. It is never committed, because it can hold secrets.
 - I tested what each permission set blocks, not only what it allows.
+- GitHub Actions signs in to AWS with OIDC, so there are no stored keys. The role is read-only, and only this repository can use it.
 
 ## Known limits
 
@@ -58,6 +60,7 @@ Each area has its own state, so a change to the roles cannot touch the managemen
 - Test users are in Terraform only for the lab. In production, the HR system would be the source of truth for people, and Terraform would manage groups, rules and policies.
 - Okta and AWS are not connected yet. Their groups share names, not members.
 - Inline policies are not controlled yet. Only managed policies are.
+- The pipeline plans but does not apply, and it covers only the IAM roles. Identity Center and Okta changes are still run by hand.
 
 ## Run the tests
 
@@ -70,7 +73,7 @@ terraform test
 
 ## Next
 
-- A GitHub Actions pipeline that signs in to AWS without stored keys
+- Apply from the pipeline, after a person approves
 - SCIM between Okta and IAM Identity Center
 - A mock HR system as the source of truth for joiners, movers and leavers
 
